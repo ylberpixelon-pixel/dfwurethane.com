@@ -4,6 +4,7 @@ import { type PageId } from './data/content';
 import { Header } from './components/Header';
 import { Footer } from './components/Footer';
 import { IntroSplash } from './components/IntroSplash';
+import { FloatingRequestWidget } from './components/FloatingRequestWidget';
 import { ARCH_EASE, ScrollProgressRail } from './components/MotionPrimitives';
 import { HomePage } from './pages/HomePage';
 import { ServicesPage } from './pages/ServicesPage';
@@ -103,6 +104,8 @@ export default function App() {
 
         <Footer onNavigate={handleNavigate} />
       </div>
+
+      <FloatingRequestWidget />
     </MotionConfig>
   );
 }

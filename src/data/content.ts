@@ -11,6 +11,8 @@ export const MEDIA = {
   // Real original brand logos & photography downloaded from dfwurethane.com
   logoDark: '/src/assets/original/logo-dark.png',
   logoWhite: '/src/assets/original/logo-white.png',
+  logoSymbolWhite: '/src/assets/original/logo-symbol-white.png',
+  logoSymbolGreen: '/src/assets/original/logo-symbol-green.png',
   realCrewRoof: '/src/assets/original/home-hero-1.jpg',
   realAerialRoof: '/src/assets/original/home-roof-2.jpg',
   realDataWarehouse: '/src/assets/original/data-warehouse-modbit.jpg',

@@ -1,9 +1,10 @@
 import React, { useState } from 'react';
+import { motion } from 'framer-motion';
 import { ArrowRight, ShieldCheck, Sun, Wind, Droplets } from 'lucide-react';
 import { COMPARISON_ROWS, ENERGY_METRICS, MEDIA, type PageId } from '../data/content';
 import {
+  ARCH_EASE,
   PageHeaderBackdrop,
-  RevealBlock,
   SectionTransition,
   TextSplitReveal,
   VerticalStackCard,
@@ -39,12 +40,20 @@ export function SystemsPage({ onNavigate }: SystemsPageProps) {
       <section className="bg-white border-b border-neutral-200" aria-label="Energy and wind performance">
         <div className="max-w-[1280px] mx-auto px-5 sm:px-8">
           <div className="grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 lg:divide-x divide-neutral-200">
-            {ENERGY_METRICS.map((item) => (
-              <div key={item.label} className="py-7 sm:py-8 pr-4 lg:px-7 first:lg:pl-0 last:lg:pr-0">
-                <div className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-neutral-950 tabular-nums">
-                  {item.value}
+            {ENERGY_METRICS.map((item, idx) => (
+              <div
+                key={item.label}
+                className="group py-7 sm:py-9 pr-4 lg:px-7 first:lg:pl-0 last:lg:pr-0"
+              >
+                <div className="flex items-baseline justify-between gap-2">
+                  <div className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-neutral-950 group-hover:text-[#3E6B24] transition-colors tabular-nums">
+                    {item.value}
+                  </div>
+                  <span className="font-mono text-[11px] text-neutral-400 tabular-nums">
+                    0{idx + 1}
+                  </span>
                 </div>
-                <div className="mt-1 text-sm font-semibold text-neutral-900">{item.label}</div>
+                <div className="mt-1.5 text-sm font-semibold text-neutral-900">{item.label}</div>
                 <div className="mt-0.5 text-xs text-neutral-500">{item.detail}</div>
               </div>
             ))}
@@ -96,15 +105,20 @@ export function SystemsPage({ onNavigate }: SystemsPageProps) {
                   index={idx}
                   baseTop={104}
                   offsetStep={18}
-                  className="bg-[#F4F6F3] border border-neutral-200 rounded-sm p-6 sm:p-8 shadow-sm flex items-start gap-5"
+                  className="bg-[#F4F6F3] border border-neutral-200 hover:border-[#659240] rounded-sm p-6 sm:p-8 shadow-sm flex items-start gap-5 transition-colors"
                 >
                   <div className="p-2.5 bg-white border border-neutral-200 rounded-sm shrink-0">
                     <item.icon className="w-5 h-5 text-[#3E6B24]" strokeWidth={1.75} />
                   </div>
-                  <div className="space-y-1.5">
-                    <h3 className="font-display text-lg font-bold tracking-tight text-neutral-950">
-                      {item.title}
-                    </h3>
+                  <div className="space-y-1.5 flex-1">
+                    <div className="flex items-center justify-between gap-3">
+                      <h3 className="font-display text-lg font-bold tracking-tight text-neutral-950">
+                        {item.title}
+                      </h3>
+                      <span className="font-mono text-xs text-[#3E6B24] tabular-nums shrink-0">
+                        0{idx + 1}
+                      </span>
+                    </div>
                     <p className="text-sm leading-relaxed text-neutral-600">{item.detail}</p>
                   </div>
                 </VerticalStackCard>
@@ -129,24 +143,32 @@ export function SystemsPage({ onNavigate }: SystemsPageProps) {
             </div>
 
             <div
-              className="inline-flex items-center gap-1 p-1 bg-neutral-200/70 rounded-sm self-start"
+              className="inline-flex items-center gap-1 p-1 bg-neutral-200/80 rounded-sm self-start"
               role="group"
               aria-label="Highlight comparison column"
             >
-              {FOCUS_OPTIONS.map((opt) => (
-                <button
-                  key={opt.id}
-                  type="button"
-                  onClick={() => setHighlightCol(opt.id)}
-                  className={`px-3.5 py-1.5 text-xs font-medium rounded-sm transition-colors whitespace-nowrap cursor-pointer ${
-                    highlightCol === opt.id
-                      ? 'bg-white text-neutral-950 shadow-sm'
-                      : 'text-neutral-600 hover:text-neutral-950'
-                  }`}
-                >
-                  {opt.label}
-                </button>
-              ))}
+              {FOCUS_OPTIONS.map((opt) => {
+                const active = highlightCol === opt.id;
+                return (
+                  <button
+                    key={opt.id}
+                    type="button"
+                    onClick={() => setHighlightCol(opt.id)}
+                    className={`relative px-3.5 py-1.5 text-xs font-medium rounded-sm transition-colors whitespace-nowrap cursor-pointer ${
+                      active ? 'text-neutral-950' : 'text-neutral-600 hover:text-neutral-950'
+                    }`}
+                  >
+                    {active && (
+                      <motion.span
+                        layoutId="systems-compare-tab"
+                        transition={{ duration: 0.22, ease: ARCH_EASE }}
+                        className="absolute inset-0 bg-white rounded-sm shadow-sm"
+                      />
+                    )}
+                    <span className="relative z-10">{opt.label}</span>
+                  </button>
+                );
+              })}
             </div>
           </div>
 
@@ -187,14 +209,17 @@ export function SystemsPage({ onNavigate }: SystemsPageProps) {
             </table>
           </div>
 
-          <div className="pt-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-t border-neutral-200">
-            <p className="text-sm text-neutral-600 max-w-xl">
-              Not sure whether your facility qualifies for direct silicone restoration or needs a structural SPF overlay? We evaluate your deck honestly before proposing a scope.
-            </p>
+          <div className="bg-[#0A0A0A] text-white rounded-sm p-7 sm:p-10 arch-grid-dark border border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+            <div className="space-y-1.5 max-w-xl">
+              <p className="text-xs font-medium text-[#8CC152]">Diagnostic Evaluation</p>
+              <p className="text-sm sm:text-base text-neutral-200">
+                Not sure whether your facility qualifies for direct silicone restoration or needs a structural SPF overlay? We evaluate your deck honestly before proposing a scope.
+              </p>
+            </div>
             <button
               type="button"
               onClick={() => onNavigate('contact')}
-              className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-[#3E6B24] hover:bg-[#2E521A] text-white text-sm font-medium rounded-sm transition-colors whitespace-nowrap cursor-pointer"
+              className="inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-[#3E6B24] hover:bg-[#2E521A] text-white text-sm font-medium rounded-sm transition-colors whitespace-nowrap cursor-pointer shrink-0"
             >
               <span>Schedule Diagnostic Evaluation</span>
               <ArrowRight className="w-4 h-4" />

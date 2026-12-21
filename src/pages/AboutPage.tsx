@@ -13,7 +13,14 @@ import {
   type PageId,
 } from '../data/content';
 import { MediaFrame } from '../components/MediaFrame';
-import { ARCH_EASE, ClipReveal, PageHeaderBackdrop, RevealBlock, TextSplitReveal } from '../components/MotionPrimitives';
+import {
+  ARCH_EASE,
+  ClipReveal,
+  PageHeaderBackdrop,
+  RevealBlock,
+  SectionTransition,
+  TextSplitReveal,
+} from '../components/MotionPrimitives';
 
 interface AboutPageProps {
   onNavigate: (page: PageId) => void;
@@ -82,7 +89,7 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
       </section>
 
       {/* Leadership & Core Team */}
-      <section className="py-16 lg:py-24 bg-[#F4F6F3] border-b border-neutral-200">
+      <SectionTransition seamTone="light" className="py-16 lg:py-24 bg-[#F4F6F3] border-b border-neutral-200">
         <div className="max-w-[1280px] mx-auto px-5 sm:px-8 space-y-12">
           <RevealBlock className="max-w-2xl space-y-3">
             <p className="text-sm font-medium text-[#3E6B24]">Leadership &amp; Team</p>
@@ -95,44 +102,71 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
           </RevealBlock>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            {LEADERSHIP.map((person) => (
-              <RevealBlock
-                key={person.name}
-                className="bg-white border border-neutral-200 rounded-sm p-8 space-y-4"
-              >
-                <div className="flex flex-wrap items-center gap-2 text-xs text-neutral-500">
-                  <span className="font-mono text-[#3E6B24] tabular-nums">{person.since}</span>
-                  <span aria-hidden="true">·</span>
-                  <span>{person.role}</span>
-                </div>
-                <h3 className="font-display text-2xl font-bold tracking-tight text-neutral-950">
-                  {person.name}
-                </h3>
-                <p className="text-sm font-medium text-neutral-800">{person.credentials}</p>
-                <p className="text-sm sm:text-base leading-relaxed text-neutral-600">{person.bio}</p>
-              </RevealBlock>
-            ))}
+            {LEADERSHIP.map((person) => {
+              const initials = person.name
+                .split(' ')
+                .map((n) => n[0])
+                .join('');
+              return (
+                <RevealBlock
+                  key={person.name}
+                  className="bg-white border border-neutral-200 hover:border-[#659240] rounded-sm p-8 space-y-5 transition-colors shadow-xs"
+                >
+                  <div className="flex items-start justify-between gap-4">
+                    <div className="flex items-center gap-4">
+                      <div className="w-12 h-12 rounded-sm bg-[#0A0A0A] text-[#8CC152] font-display font-bold text-base flex items-center justify-center shrink-0">
+                        {initials}
+                      </div>
+                      <div>
+                        <h3 className="font-display text-2xl font-bold tracking-tight text-neutral-950">
+                          {person.name}
+                        </h3>
+                        <p className="text-xs text-neutral-500 mt-0.5">{person.role}</p>
+                      </div>
+                    </div>
+                    <span className="font-mono text-[11px] text-[#3E6B24] tabular-nums shrink-0 pt-1">
+                      {person.since}
+                    </span>
+                  </div>
+                  <p className="text-sm font-medium text-neutral-900 pt-3 border-t border-neutral-100">
+                    {person.credentials}
+                  </p>
+                  <p className="text-sm sm:text-base leading-relaxed text-neutral-600">{person.bio}</p>
+                </RevealBlock>
+              );
+            })}
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 pt-2">
-            {CORE_TEAM.map((member) => (
-              <RevealBlock
-                key={member.name}
-                className="border-t border-neutral-300 pt-5 space-y-1.5"
-              >
-                <div className="flex items-baseline justify-between gap-4">
-                  <h3 className="font-display text-lg font-bold text-neutral-950">{member.name}</h3>
-                  <span className="text-xs text-neutral-500">{member.role}</span>
-                </div>
-                <p className="text-sm text-neutral-600">{member.note}</p>
-              </RevealBlock>
-            ))}
+            {CORE_TEAM.map((member) => {
+              const initials = member.name
+                .split(' ')
+                .map((n) => n[0])
+                .join('');
+              return (
+                <RevealBlock
+                  key={member.name}
+                  className="flex items-start gap-4 border-t border-neutral-300 pt-6"
+                >
+                  <div className="w-10 h-10 rounded-sm bg-[#3E6B24]/10 text-[#3E6B24] font-display font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">
+                    {initials}
+                  </div>
+                  <div className="space-y-1 flex-1">
+                    <div className="flex flex-wrap items-baseline justify-between gap-2">
+                      <h3 className="font-display text-lg font-bold text-neutral-950">{member.name}</h3>
+                      <span className="text-xs text-neutral-500">{member.role}</span>
+                    </div>
+                    <p className="text-sm text-neutral-600">{member.note}</p>
+                  </div>
+                </RevealBlock>
+              );
+            })}
           </div>
         </div>
-      </section>
+      </SectionTransition>
 
       {/* Safety & Quality Standards */}
-      <section className="py-16 lg:py-24 bg-white border-b border-neutral-200">
+      <SectionTransition seamTone="light" className="py-16 lg:py-24 bg-white border-b border-neutral-200">
         <div className="max-w-[1280px] mx-auto px-5 sm:px-8 space-y-12">
           <RevealBlock className="max-w-2xl space-y-3">
             <p className="text-sm font-medium text-[#3E6B24]">Safety &amp; Quality Control</p>
@@ -146,8 +180,12 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
             {SAFETY_STANDARDS.map((item, idx) => (
-              <RevealBlock key={item.title} delay={idx * 0.05} className="space-y-3">
-                <span className="font-mono text-sm text-[#3E6B24] tabular-nums">
+              <RevealBlock
+                key={item.title}
+                delay={idx * 0.05}
+                className="pt-5 border-t border-neutral-200 hover:border-[#3E6B24] space-y-3 transition-colors"
+              >
+                <span className="font-mono text-sm font-medium text-[#3E6B24] tabular-nums">
                   0{idx + 1}
                 </span>
                 <h3 className="font-display text-lg font-bold text-neutral-950">{item.title}</h3>
@@ -156,7 +194,7 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
             ))}
           </div>
         </div>
-      </section>
+      </SectionTransition>
 
       {/* Community Involvement (from /about/community-involvement/) */}
       <section id="community" className="py-16 lg:py-24 bg-[#F4F6F3] border-b border-neutral-200">
@@ -282,7 +320,7 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
       </section>
 
       {/* Regional Service Area */}
-      <section className="py-16 lg:py-24 bg-[#0A0A0A] text-white">
+      <SectionTransition seamTone="dark" className="py-16 lg:py-24 bg-[#0A0A0A] text-white arch-grid-dark">
         <div className="max-w-[1280px] mx-auto px-5 sm:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
             <div className="lg:col-span-5 space-y-4">
@@ -307,19 +345,22 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
             </div>
 
             <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-6">
-              {COMPANY.serviceAreas.map((area) => (
+              {COMPANY.serviceAreas.map((area, idx) => (
                 <div
                   key={area.state}
-                  className="p-6 border border-white/10 rounded-sm bg-white/[0.03] space-y-1.5"
+                  className="p-6 border border-white/10 hover:border-[#8CC152]/60 rounded-sm bg-white/[0.03] space-y-2 transition-colors"
                 >
-                  <h3 className="font-display text-xl font-bold text-white">{area.state}</h3>
+                  <div className="flex items-center justify-between gap-2">
+                    <h3 className="font-display text-xl font-bold text-white">{area.state}</h3>
+                    <span className="font-mono text-xs text-[#8CC152] tabular-nums">0{idx + 1}</span>
+                  </div>
                   <p className="text-sm text-neutral-400">{area.detail}</p>
                 </div>
               ))}
             </div>
           </div>
         </div>
-      </section>
+      </SectionTransition>
 
       {/* Official Links & Social Channels */}
       <section className="py-16 lg:py-20 bg-white border-t border-neutral-200">

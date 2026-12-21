@@ -10,7 +10,11 @@ export function Footer({ onNavigate }: FooterProps) {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="bg-[#0A0A0A] text-neutral-300 border-t border-white/10">
+    <footer className="relative bg-[#0A0A0A] text-neutral-300 border-t border-white/10 arch-grid-dark overflow-hidden">
+      <div
+        aria-hidden="true"
+        className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-[#3E6B24] via-[#8CC152] to-transparent"
+      />
       <div className="max-w-[1280px] mx-auto px-5 sm:px-8 pt-16 pb-12">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-12 lg:gap-8 pb-14 border-b border-white/10">
           <div className="lg:col-span-4 space-y-5">
@@ -33,6 +37,14 @@ export function Footer({ onNavigate }: FooterProps) {
             <p className="text-xs font-mono text-neutral-400 tabular-nums">
               BBB Accredited A+ since {COMPANY.bbbAccreditedSince} · Bonded up to {COMPANY.bondingCapacity}
             </p>
+            <button
+              type="button"
+              onClick={() => onNavigate('contact')}
+              className="inline-flex items-center gap-2 px-4 py-2.5 bg-[#3E6B24] hover:bg-[#2E521A] text-white text-xs font-semibold rounded-sm transition-colors cursor-pointer"
+            >
+              <span>Request Free Estimate</span>
+              <ArrowUpRight className="w-3.5 h-3.5" />
+            </button>
           </div>
 
           <div className="lg:col-span-2 space-y-4">

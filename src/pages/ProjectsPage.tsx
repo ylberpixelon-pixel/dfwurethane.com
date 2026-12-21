@@ -16,6 +16,7 @@ import {
   ClipReveal,
   PageHeaderBackdrop,
   RevealBlock,
+  SectionTransition,
   StaggerGrid,
   StaggerItem,
   StaggerScalePop,
@@ -37,12 +38,23 @@ const FILTERS: { id: 'all' | TestimonialItem['category']; label: string }[] = [
   { id: 'architecture', label: 'Architecture' },
 ];
 
+const ARCHIVE_CATEGORIES = [
+  'All',
+  ...Array.from(new Set(ORIGINAL_PHOTO_ARCHIVE.map((p) => p.category))),
+];
+
 export function ProjectsPage({ onNavigate }: ProjectsPageProps) {
   const [filter, setFilter] = useState<'all' | TestimonialItem['category']>('all');
+  const [archiveCategory, setArchiveCategory] = useState<string>('All');
   const [lightboxPhoto, setLightboxPhoto] = useState<ArchivePhotoItem | null>(null);
 
   const filtered =
     filter === 'all' ? TESTIMONIALS : TESTIMONIALS.filter((t) => t.category === filter);
+
+  const filteredArchive =
+    archiveCategory === 'All'
+      ? ORIGINAL_PHOTO_ARCHIVE
+      : ORIGINAL_PHOTO_ARCHIVE.filter((p) => p.category === archiveCategory);
 
   return (
     <div className="pt-16 md:pt-[72px] bg-[#F4F6F3]">
@@ -56,9 +68,9 @@ export function ProjectsPage({ onNavigate }: ProjectsPageProps) {
       />
 
       {/* Featured Case Evidence: L-3 Communications */}
-      <section className="py-16 lg:py-24 bg-white border-b border-neutral-200">
+      <SectionTransition seamTone="light" className="py-16 lg:py-24 bg-white border-b border-neutral-200">
         <div className="max-w-[1280px] mx-auto px-5 sm:px-8 space-y-16">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-stretch">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-stretch">
             <ClipReveal className="lg:col-span-7">
               <MediaFrame
                 src={MEDIA.realCrewRoof}
@@ -67,29 +79,29 @@ export function ProjectsPage({ onNavigate }: ProjectsPageProps) {
               />
             </ClipReveal>
 
-            <RevealBlock className="lg:col-span-5 flex flex-col justify-between space-y-8 border border-neutral-200 rounded-sm p-7 sm:p-9 bg-[#F4F6F3]">
+            <RevealBlock className="lg:col-span-5 flex flex-col justify-between space-y-8 border border-white/10 rounded-sm p-7 sm:p-9 bg-[#0A0A0A] text-white arch-grid-dark">
               <div className="space-y-4">
-                <p className="text-xs font-mono text-[#3E6B24] tabular-nums">
+                <p className="text-xs font-mono text-[#8CC152] tabular-nums">
                   Verified Scale · L-3 Communications
                 </p>
                 <TextSplitReveal
                   as="h2"
-                  shimmer="light"
+                  shimmer="dark"
                   text="1,100,000 sq. ft."
-                  className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-neutral-950 tabular-nums"
+                  className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-white tabular-nums"
                 />
-                <p className="text-base leading-relaxed text-neutral-600">
+                <p className="text-base leading-relaxed text-neutral-300">
                   As retired Facilities Engineer Bob Woodworth reported, DFW Urethane delivered 1.1 million square feet of trouble-free roofing across vast commercial spans — with remarkably few service calls or issues.
                 </p>
               </div>
-              <div className="pt-5 border-t border-neutral-200 grid grid-cols-2 gap-4 text-sm">
+              <div className="pt-5 border-t border-white/10 grid grid-cols-2 gap-4 text-sm">
                 <div>
-                  <span className="block text-xs text-neutral-500">System Focus</span>
-                  <span className="font-semibold text-neutral-900">Seamless SPF Roofing</span>
+                  <span className="block text-xs text-neutral-400">System Focus</span>
+                  <span className="font-semibold text-white">Seamless SPF Roofing</span>
                 </div>
                 <div>
-                  <span className="block text-xs text-neutral-500">Client Contact</span>
-                  <span className="font-semibold text-neutral-900">Bob Woodworth</span>
+                  <span className="block text-xs text-neutral-400">Client Contact</span>
+                  <span className="font-semibold text-white">Bob Woodworth</span>
                 </div>
               </div>
             </RevealBlock>
@@ -144,7 +156,7 @@ export function ProjectsPage({ onNavigate }: ProjectsPageProps) {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 pt-6 border-t border-neutral-200">
-            <RevealBlock className="p-7 sm:p-9 border border-neutral-200 rounded-sm bg-[#F4F6F3] space-y-4">
+            <RevealBlock className="p-7 sm:p-9 border border-neutral-200 hover:border-[#659240] rounded-sm bg-[#F4F6F3] space-y-4 transition-colors">
               <p className="text-xs font-mono text-[#3E6B24] tabular-nums">
                 1986 → 33+ Years · Dougherty Brothers Construction, Inc.
               </p>
@@ -156,7 +168,7 @@ export function ProjectsPage({ onNavigate }: ProjectsPageProps) {
               </p>
             </RevealBlock>
 
-            <RevealBlock delay={0.08} className="p-7 sm:p-9 border border-neutral-200 rounded-sm bg-[#F4F6F3] space-y-4">
+            <RevealBlock delay={0.08} className="p-7 sm:p-9 border border-neutral-200 hover:border-[#659240] rounded-sm bg-[#F4F6F3] space-y-4 transition-colors">
               <p className="text-xs font-mono text-[#3E6B24] tabular-nums">
                 ~35-Year Partnership · Utility Trailer of Dallas, Inc.
               </p>
@@ -169,38 +181,67 @@ export function ProjectsPage({ onNavigate }: ProjectsPageProps) {
             </RevealBlock>
           </div>
         </div>
-      </section>
+      </SectionTransition>
 
       {/* Project Videos & YouTube Channel */}
-      <section className="py-16 lg:py-24 bg-[#0A0A0A] text-white arch-grid-dark border-b border-white/10">
+      <SectionTransition seamTone="dark" className="py-16 lg:py-24 bg-[#0A0A0A] text-white arch-grid-dark border-b border-white/10">
         <div className="max-w-[1280px] mx-auto px-5 sm:px-8">
           <VideoShowcase variant="dark" />
         </div>
-      </section>
+      </SectionTransition>
 
       {/* Complete Original Website Photo Archive */}
-      <section id="photo-archive" className="py-16 lg:py-24 bg-white border-b border-neutral-200">
+      <SectionTransition seamTone="light" id="photo-archive" className="py-16 lg:py-24 bg-white border-b border-neutral-200">
         <div className="max-w-[1280px] mx-auto px-5 sm:px-8 space-y-10">
-          <RevealBlock className="max-w-2xl space-y-3">
-            <p className="text-sm font-medium text-[#3E6B24]">Original Website Gallery</p>
-            <TextSplitReveal
-              as="h2"
-              shimmer="light"
-              text="Field photography from dfwurethane.com."
-              className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-neutral-950"
-            />
-            <p className="text-base text-neutral-600">
-              Every recovered photograph across the original website — commercial SPF crews, Scottish Rite Downtown Dallas, Billy Bob’s Texas, Shared Housing Center, Santa’s Helpers, and archived blog visuals. Select any photo to inspect it larger.
-            </p>
-          </RevealBlock>
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+            <RevealBlock className="max-w-2xl space-y-3">
+              <p className="text-sm font-medium text-[#3E6B24]">Original Website Gallery</p>
+              <TextSplitReveal
+                as="h2"
+                shimmer="light"
+                text="Field photography from dfwurethane.com."
+                className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-neutral-950"
+              />
+              <p className="text-base text-neutral-600">
+                Every recovered photograph across the original website — commercial SPF crews, Scottish Rite Downtown Dallas, Billy Bob’s Texas, Shared Housing Center, Santa’s Helpers, and archived blog visuals. Select any photo to inspect it larger.
+              </p>
+            </RevealBlock>
 
-          <StaggerGrid className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 sm:gap-4" stagger={0.035}>
-            {ORIGINAL_PHOTO_ARCHIVE.map((photo) => (
+            <div
+              className="flex flex-wrap gap-1.5"
+              role="tablist"
+              aria-label="Filter original website photo archive"
+            >
+              {ARCHIVE_CATEGORIES.map((cat) => (
+                <button
+                  key={cat}
+                  type="button"
+                  role="tab"
+                  aria-selected={archiveCategory === cat}
+                  onClick={() => setArchiveCategory(cat)}
+                  className={`px-3 py-1.5 text-xs font-medium rounded-sm transition-colors whitespace-nowrap cursor-pointer ${
+                    archiveCategory === cat
+                      ? 'bg-[#3E6B24] text-white'
+                      : 'bg-[#F4F6F3] text-neutral-600 border border-neutral-200 hover:text-neutral-950'
+                  }`}
+                >
+                  {cat}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <StaggerGrid
+            key={archiveCategory}
+            className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 sm:gap-4"
+            stagger={0.03}
+          >
+            {filteredArchive.map((photo) => (
               <StaggerItem key={photo.id}>
                 <button
                   type="button"
                   onClick={() => setLightboxPhoto(photo)}
-                  className="group w-full text-left flex flex-col border border-neutral-200 rounded-sm overflow-hidden bg-[#F4F6F3] hover:border-[#3E6B24] transition-colors cursor-pointer"
+                  className="group w-full h-full text-left flex flex-col border border-neutral-200 rounded-sm overflow-hidden bg-[#F4F6F3] hover:border-[#3E6B24] transition-colors cursor-pointer"
                 >
                   <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#141414]">
                     <img
@@ -211,7 +252,7 @@ export function ProjectsPage({ onNavigate }: ProjectsPageProps) {
                       className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
                     />
                   </div>
-                  <div className="p-2.5 space-y-0.5">
+                  <div className="p-2.5 space-y-0.5 flex-1">
                     <div className="text-[11px] font-medium text-[#3E6B24] truncate">
                       {photo.category}
                     </div>
@@ -224,7 +265,7 @@ export function ProjectsPage({ onNavigate }: ProjectsPageProps) {
             ))}
           </StaggerGrid>
         </div>
-      </section>
+      </SectionTransition>
 
       {/* Lightbox Modal */}
       <AnimatePresence>
@@ -349,14 +390,17 @@ export function ProjectsPage({ onNavigate }: ProjectsPageProps) {
             ))}
           </div>
 
-          <div className="pt-8 border-t border-neutral-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <p className="text-sm text-neutral-600">
-              Want to speak with local commercial references or schedule a rooftop walkthrough?
-            </p>
+          <div className="bg-[#0A0A0A] text-white rounded-sm p-7 sm:p-10 arch-grid-dark border border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+            <div className="space-y-1.5 max-w-xl">
+              <p className="text-xs font-medium text-[#8CC152]">References &amp; Walkthroughs</p>
+              <p className="text-sm sm:text-base text-neutral-200">
+                Want to speak with local commercial references or schedule a rooftop walkthrough?
+              </p>
+            </div>
             <button
               type="button"
               onClick={() => onNavigate('contact')}
-              className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-[#3E6B24] hover:bg-[#2E521A] text-white text-sm font-medium rounded-sm transition-colors cursor-pointer whitespace-nowrap"
+              className="inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-[#3E6B24] hover:bg-[#2E521A] text-white text-sm font-medium rounded-sm transition-colors cursor-pointer whitespace-nowrap shrink-0"
             >
               <span>Request Inspection</span>
               <ArrowRight className="w-4 h-4" />

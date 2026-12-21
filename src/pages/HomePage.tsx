@@ -45,12 +45,20 @@ export function HomePage({ onNavigate }: HomePageProps) {
       <section className="bg-white border-b border-neutral-200" aria-label="Verified credentials">
         <div className="max-w-[1280px] mx-auto px-5 sm:px-8">
           <div className="grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 lg:divide-x divide-neutral-200">
-            {KEY_CREDENTIALS.map((item) => (
-              <div key={item.label} className="py-7 sm:py-9 pr-4 lg:px-8 first:lg:pl-0 last:lg:pr-0">
-                <div className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-neutral-950">
-                  <AnimatedMetric value={item.value} />
+            {KEY_CREDENTIALS.map((item, idx) => (
+              <div
+                key={item.label}
+                className="group py-8 sm:py-10 pr-4 lg:px-8 first:lg:pl-0 last:lg:pr-0 transition-colors"
+              >
+                <div className="flex items-baseline justify-between gap-2">
+                  <div className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-neutral-950 group-hover:text-[#3E6B24] transition-colors">
+                    <AnimatedMetric value={item.value} />
+                  </div>
+                  <span className="font-mono text-[11px] text-neutral-400 tabular-nums">
+                    0{idx + 1}
+                  </span>
                 </div>
-                <div className="mt-1.5 text-sm font-semibold text-neutral-900">{item.label}</div>
+                <div className="mt-2 text-sm font-semibold text-neutral-900">{item.label}</div>
                 <div className="mt-0.5 text-xs text-neutral-500">{item.detail}</div>
               </div>
             ))}
@@ -79,7 +87,28 @@ export function HomePage({ onNavigate }: HomePageProps) {
                 </p>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-6 border-t border-neutral-200">
+              <div className="grid grid-cols-3 gap-4 sm:gap-6 py-5 border-y border-neutral-200">
+                <div>
+                  <div className="font-display text-xl sm:text-2xl font-bold text-[#3E6B24] tabular-nums">
+                    R-6.88
+                  </div>
+                  <div className="text-xs text-neutral-600 mt-0.5">Roofing R-value</div>
+                </div>
+                <div>
+                  <div className="font-display text-xl sm:text-2xl font-bold text-neutral-950 tabular-nums">
+                    120°F
+                  </div>
+                  <div className="text-xs text-neutral-600 mt-0.5">vs. 200°F on 90° day</div>
+                </div>
+                <div>
+                  <div className="font-display text-xl sm:text-2xl font-bold text-neutral-950 tabular-nums">
+                    10–20 yr
+                  </div>
+                  <div className="text-xs text-neutral-600 mt-0.5">Written warranties</div>
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                 <div>
                   <h3 className="font-display text-base font-semibold text-neutral-950">
                     Self-Flashing Continuity
@@ -138,7 +167,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
             {/* Marquee Service 01 */}
-            <RevealBlock className="lg:col-span-7 group flex flex-col border border-neutral-200 rounded-sm overflow-hidden bg-[#F4F6F3]">
+            <RevealBlock className="lg:col-span-7 group flex flex-col border border-neutral-200 hover:border-[#659240] rounded-sm overflow-hidden bg-[#F4F6F3] transition-colors shadow-xs hover:shadow-md">
               <button
                 type="button"
                 onClick={() => onNavigate('services', SERVICES[0].id)}
@@ -249,8 +278,8 @@ export function HomePage({ onNavigate }: HomePageProps) {
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start pt-10 border-t border-neutral-200">
             <div className="lg:col-span-5 lg:sticky lg:top-28 space-y-3">
-              <p className="text-xs font-mono text-[#3E6B24] uppercase tracking-wider">
-                4-Step Process
+              <p className="text-sm font-medium text-[#3E6B24]">
+                Four-Step Process
               </p>
               <h3 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-neutral-950">
                 From honest roof inspection to third-party sign-off.
@@ -371,8 +400,11 @@ export function HomePage({ onNavigate }: HomePageProps) {
                       aria-expanded={isOpen}
                       className="w-full py-5 flex items-center justify-between gap-4 text-left cursor-pointer group"
                     >
-                      <span className="font-display text-base sm:text-lg font-semibold text-neutral-950 group-hover:text-[#3E6B24] transition-colors">
-                        {faq.question}
+                      <span className="flex items-baseline gap-3.5 font-display text-base sm:text-lg font-semibold text-neutral-950 group-hover:text-[#3E6B24] transition-colors">
+                        <span className="font-mono text-xs text-[#3E6B24] tabular-nums shrink-0">
+                          0{idx + 1}
+                        </span>
+                        <span>{faq.question}</span>
                       </span>
                       <ChevronDown
                         className={`w-5 h-5 text-neutral-500 shrink-0 transition-transform duration-200 ${
@@ -383,11 +415,11 @@ export function HomePage({ onNavigate }: HomePageProps) {
                     <AnimatePresence initial={false}>
                       {isOpen && (
                         <motion.div
-                          initial={{ opacity: 0, y: -6 }}
+                          initial={{ opacity: 0, y: -4 }}
                           animate={{ opacity: 1, y: 0 }}
-                          exit={{ opacity: 0, y: -6 }}
+                          exit={{ opacity: 0, y: -4 }}
                           transition={{ duration: 0.2, ease: ARCH_EASE }}
-                          className="pb-6 pr-8 text-sm sm:text-base leading-relaxed text-neutral-600"
+                          className="pb-6 pl-8 pr-8 text-sm sm:text-base leading-relaxed text-neutral-600"
                         >
                           {faq.answer}
                         </motion.div>

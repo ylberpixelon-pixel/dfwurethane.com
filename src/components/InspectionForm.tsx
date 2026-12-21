@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useId, useState } from 'react';
 import { ArrowRight, CheckCircle2, Phone } from 'lucide-react';
 import { COMPANY } from '../data/content';
 
@@ -41,6 +41,7 @@ interface InspectionFormProps {
 }
 
 export function InspectionForm({ variant = 'light' }: InspectionFormProps) {
+  const idPrefix = useId();
   const [form, setForm] = useState<FormState>(INITIAL_FORM);
   const [errors, setErrors] = useState<FormErrors>({});
   const [submitting, setSubmitting] = useState(false);
@@ -256,11 +257,11 @@ export function InspectionForm({ variant = 'light' }: InspectionFormProps) {
     >
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
-          <label htmlFor="insp-name" className={labelClass}>
+          <label htmlFor={`${idPrefix}-name`} className={labelClass}>
             Full Name *
           </label>
           <input
-            id="insp-name"
+            id={`${idPrefix}-name`}
             name="fullName"
             type="text"
             autoComplete="name"
@@ -274,11 +275,11 @@ export function InspectionForm({ variant = 'light' }: InspectionFormProps) {
         </div>
 
         <div>
-          <label htmlFor="insp-company" className={labelClass}>
+          <label htmlFor={`${idPrefix}-company`} className={labelClass}>
             Company / Facility
           </label>
           <input
-            id="insp-company"
+            id={`${idPrefix}-company`}
             name="company"
             type="text"
             autoComplete="organization"
@@ -290,11 +291,11 @@ export function InspectionForm({ variant = 'light' }: InspectionFormProps) {
         </div>
 
         <div>
-          <label htmlFor="insp-email" className={labelClass}>
+          <label htmlFor={`${idPrefix}-email`} className={labelClass}>
             Work Email *
           </label>
           <input
-            id="insp-email"
+            id={`${idPrefix}-email`}
             name="email"
             type="email"
             autoComplete="email"
@@ -308,11 +309,11 @@ export function InspectionForm({ variant = 'light' }: InspectionFormProps) {
         </div>
 
         <div>
-          <label htmlFor="insp-phone" className={labelClass}>
+          <label htmlFor={`${idPrefix}-phone`} className={labelClass}>
             Phone Number *
           </label>
           <input
-            id="insp-phone"
+            id={`${idPrefix}-phone`}
             name="phone"
             type="tel"
             autoComplete="tel"
@@ -326,11 +327,11 @@ export function InspectionForm({ variant = 'light' }: InspectionFormProps) {
         </div>
 
         <div>
-          <label htmlFor="insp-location" className={labelClass}>
+          <label htmlFor={`${idPrefix}-location`} className={labelClass}>
             City &amp; State *
           </label>
           <input
-            id="insp-location"
+            id={`${idPrefix}-location`}
             name="location"
             type="text"
             value={form.location}
@@ -343,11 +344,11 @@ export function InspectionForm({ variant = 'light' }: InspectionFormProps) {
         </div>
 
         <div>
-          <label htmlFor="insp-sqft" className={labelClass}>
+          <label htmlFor={`${idPrefix}-sqft`} className={labelClass}>
             Approximate Roof Area
           </label>
           <select
-            id="insp-sqft"
+            id={`${idPrefix}-sqft`}
             name="approxSqFt"
             value={form.approxSqFt}
             onChange={handleChange}
@@ -362,11 +363,11 @@ export function InspectionForm({ variant = 'light' }: InspectionFormProps) {
         </div>
 
         <div>
-          <label htmlFor="insp-roof" className={labelClass}>
+          <label htmlFor={`${idPrefix}-roof`} className={labelClass}>
             Existing Roof Type
           </label>
           <select
-            id="insp-roof"
+            id={`${idPrefix}-roof`}
             name="roofType"
             value={form.roofType}
             onChange={handleChange}
@@ -383,11 +384,11 @@ export function InspectionForm({ variant = 'light' }: InspectionFormProps) {
         </div>
 
         <div>
-          <label htmlFor="insp-service" className={labelClass}>
+          <label htmlFor={`${idPrefix}-service`} className={labelClass}>
             Primary Interest
           </label>
           <select
-            id="insp-service"
+            id={`${idPrefix}-service`}
             name="serviceNeeded"
             value={form.serviceNeeded}
             onChange={handleChange}
@@ -403,11 +404,11 @@ export function InspectionForm({ variant = 'light' }: InspectionFormProps) {
       </div>
 
       <div>
-        <label htmlFor="insp-notes" className={labelClass}>
+        <label htmlFor={`${idPrefix}-notes`} className={labelClass}>
           Roof Issues or Project Timeline (Optional)
         </label>
         <textarea
-          id="insp-notes"
+          id={`${idPrefix}-notes`}
           name="notes"
           rows={3}
           value={form.notes}
@@ -418,9 +419,9 @@ export function InspectionForm({ variant = 'light' }: InspectionFormProps) {
       </div>
 
       <div aria-hidden="true" className="hidden">
-        <label htmlFor="insp-website">Website</label>
+        <label htmlFor={`${idPrefix}-website`}>Website</label>
         <input
-          id="insp-website"
+          id={`${idPrefix}-website`}
           name="website"
           type="text"
           tabIndex={-1}

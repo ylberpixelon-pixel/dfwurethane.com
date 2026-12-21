@@ -1,8 +1,16 @@
 import React, { useEffect, useState } from 'react';
+import { motion } from 'framer-motion';
 import { ArrowRight, Check, Minus } from 'lucide-react';
 import { MEDIA, SERVICES, SUBSTRATE_MATRIX, type PageId } from '../data/content';
 import { MediaFrame } from '../components/MediaFrame';
-import { ClipReveal, PageHeaderBackdrop, RevealBlock, TextSplitReveal } from '../components/MotionPrimitives';
+import {
+  ARCH_EASE,
+  ClipReveal,
+  PageHeaderBackdrop,
+  RevealBlock,
+  SectionTransition,
+  TextSplitReveal,
+} from '../components/MotionPrimitives';
 
 interface ServicesPageProps {
   onNavigate: (page: PageId, sectionId?: string) => void;
@@ -43,41 +51,38 @@ export function ServicesPage({ onNavigate, focusSection }: ServicesPageProps) {
           role="tablist"
           aria-label="Filter commercial services"
         >
-          <button
-            type="button"
-            role="tab"
-            aria-selected={selectedId === 'all'}
-            onClick={() => setSelectedId('all')}
-            className={`px-4 py-2 text-sm font-medium rounded-sm transition-colors cursor-pointer whitespace-nowrap ${
-              selectedId === 'all'
-                ? 'bg-[#3E6B24] text-white'
-                : 'bg-white/15 text-neutral-100 hover:bg-white/25 backdrop-blur-xs'
-            }`}
-          >
-            All Services
-          </button>
-          {SERVICES.map((service) => (
-            <button
-              key={service.id}
-              type="button"
-              role="tab"
-              aria-selected={selectedId === service.id}
-              onClick={() => setSelectedId(service.id)}
-              className={`px-4 py-2 text-sm font-medium rounded-sm transition-colors cursor-pointer whitespace-nowrap ${
-                selectedId === service.id
-                  ? 'bg-[#3E6B24] text-white'
-                  : 'bg-white/15 text-neutral-100 hover:bg-white/25 backdrop-blur-xs'
-              }`}
-            >
-              {service.shortTitle}
-            </button>
-          ))}
+          {[{ id: 'all', label: 'All Services' }, ...SERVICES.map((s) => ({ id: s.id, label: s.shortTitle }))].map(
+            (tab) => {
+              const active = selectedId === tab.id;
+              return (
+                <button
+                  key={tab.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={active}
+                  onClick={() => setSelectedId(tab.id)}
+                  className={`relative px-4 py-2 text-sm font-medium rounded-sm transition-colors cursor-pointer whitespace-nowrap ${
+                    active ? 'text-white' : 'bg-white/15 text-neutral-100 hover:bg-white/25 backdrop-blur-xs'
+                  }`}
+                >
+                  {active && (
+                    <motion.span
+                      layoutId="service-filter-tab"
+                      transition={{ duration: 0.25, ease: ARCH_EASE }}
+                      className="absolute inset-0 bg-[#3E6B24] rounded-sm -z-0"
+                    />
+                  )}
+                  <span className="relative z-10">{tab.label}</span>
+                </button>
+              );
+            }
+          )}
         </div>
       </PageHeaderBackdrop>
 
       {/* Service Detail Sections */}
-      <section className="py-16 lg:py-24">
-        <div className="max-w-[1280px] mx-auto px-5 sm:px-8 space-y-20 lg:space-y-28">
+      <SectionTransition seamTone="light" className="py-16 lg:py-24 bg-[#F4F6F3]">
+        <div className="max-w-[1280px] mx-auto px-5 sm:px-8 space-y-20 lg:space-y-24">
           {visibleServices.map((service, index) => {
             const reverse = index % 2 === 1;
             return (
@@ -155,10 +160,10 @@ export function ServicesPage({ onNavigate, focusSection }: ServicesPageProps) {
             );
           })}
         </div>
-      </section>
+      </SectionTransition>
 
       {/* Substrate Compatibility Matrix */}
-      <section className="py-16 lg:py-24 bg-white border-t border-neutral-200">
+      <SectionTransition seamTone="light" className="py-16 lg:py-24 bg-white border-t border-neutral-200">
         <div className="max-w-[1280px] mx-auto px-5 sm:px-8 space-y-10">
           <RevealBlock className="max-w-2xl space-y-3">
             <p className="text-sm font-medium text-[#3E6B24]">Substrate Compatibility</p>
@@ -221,8 +226,28 @@ export function ServicesPage({ onNavigate, focusSection }: ServicesPageProps) {
               </tbody>
             </table>
           </div>
+
+          <div className="bg-[#0A0A0A] text-white rounded-sm p-7 sm:p-10 arch-grid-dark border border-white/10 flex flex-col md:flex-row md:items-center justify-between gap-6">
+            <div className="space-y-1.5 max-w-xl">
+              <p className="text-xs font-medium text-[#8CC152]">Deck Evaluation</p>
+              <h3 className="font-display text-xl sm:text-2xl font-bold tracking-tight text-white">
+                Not sure which roofing system fits your building?
+              </h3>
+              <p className="text-sm text-neutral-300">
+                We inspect moisture levels, fasteners, and drainage honestly before recommending a repair, silicone recoat, or SPF system.
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={() => onNavigate('contact')}
+              className="inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-[#3E6B24] hover:bg-[#2E521A] text-white text-sm font-medium rounded-sm transition-colors whitespace-nowrap cursor-pointer shrink-0"
+            >
+              <span>Request Substrate Evaluation</span>
+              <ArrowRight className="w-4 h-4" />
+            </button>
+          </div>
         </div>
-      </section>
+      </SectionTransition>
     </div>
   );
 }
